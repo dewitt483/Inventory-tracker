@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Email Template Generator</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f7f9fa; }
+        .container { max-width: 600px; margin: 40px auto; background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 30px 40px; }
+        h1 { text-align: center; color: #333; }
+        form { display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; }
+        label { font-weight: bold; }
+        input { padding: 8px; border-radius: 4px; border: 1px solid #ccc; }
+        button { background: #2d72d9; color: #fff; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #1b4f9c; }
+        textarea { width: 100%; min-height: 160px; padding: 8px; border-radius: 4px; border: 1px solid #ccc; background: #f7f9fa; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Email Template Generator</h1>
+         <div class="nav-tabs" style="display:flex; gap:24px; margin-bottom:32px; justify-content:center;">
+            <a href="{{ url_for('admin') }}" style="text-decoration:none; color:#2d72d9; font-weight:600; padding-bottom:4px;">Admin Panel</a>
+            <a href="{{ url_for('email_template') }}" style="text-decoration:none; color:#2d72d9; font-weight:600; padding-bottom:4px; border-bottom:2px solid #2d72d9;">Email Template</a>
+        </div>
+        <form method="POST">
+            <label for="name">User Name</label>
+            <input type="text" name="name" id="name" required>
+
+            <label for="device">Email</label>
+            <input type="text" name="device" id="device" required>
+
+            <label for="serial">Password</label>
+            <input type="text" name="serial" id="serial" required>
+
+            <label for="location">Requester</label>
+            <input type="text" name="location" id="location" required>
+
+            <button type="submit">Generate Email</button>
+        </form>
+        {% if email_html %}
+            <label for="email">Generated Email:</label>
+            <div id="email" style="background:#f7f9fa; border:1px solid #ccc; border-radius:4px; padding:16px; margin-top:8px;">
+                {{ email_html|safe }}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

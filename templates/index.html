@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            padding: 30px 40px;
+        }
+        h1 { text-align: center; color: #333; }
+        form {
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 14px;
+            align-items: center;
+            justify-content: center;
+        }
+        input[type="text"], select, textarea {
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+        textarea { min-width: 260px; min-height: 60px; }
+        button, input[type="submit"] {
+            background: #333; color: #fff; border: none;
+            padding: 8px 16px; border-radius: 4px; cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover, input[type="submit"]:hover { background: #555; }
+        table {
+            width: 100%; border-collapse: collapse; margin-top: 10px;
+        }
+        th, td {
+            padding: 10px; border-bottom: 1px solid #eee; text-align: center;
+        }
+        .logout-link { float: right; margin-top: -40px; }
+        .logout-link a { color: #333; text-decoration: none; font-weight: bold; }
+        .logout-link a:hover { text-decoration: underline; }
+        .field-group { display: flex; gap: 8px; align-items: center; }
+        .field-group label { font-size: 0.9rem; color: #555; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logout-link">
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+        <h1>Admin Panel</h1>
+
+        <!-- Create Inventory Entry -->
+        <form method="POST">
+            <div class="field-group">
+                <label for="alt">Type</label>
+                <select name="alt" id="alt" required>
+                    <option value="MacBook">MacBook</option>
+                    <option value="Windows">Windows</option>
+                </select>
+            </div>
+
+            <div class="field-group">
+                <label for="location">Location</label>
+                <input type="text" name="location" id="location" placeholder="Office / User / Shelf" required>
+            </div>
+
+            <div class="field-group">
+                <label for="serial_number">Serial #</label>
+                <input type="text" name="serial_number" id="serial_number" placeholder="Asset/Serial" required>
+            </div>
+
+            <div class="field-group" style="flex:1 1 100%;">
+                <label for="description">Description</label>
+                <textarea name="description" id="description" placeholder="Model, specs, notes" required></textarea>
+            </div>
+
+            <div class="field-group">
+                <label for="redistributable">Redistributable</label>
+                <select name="redistributable" id="redistributable" required>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+
+            <input type="submit" value="Add Item">
+        </form>
+
+        <!-- Inventory Table -->
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Type</th>
+                <th>Location</th>
+                <th>Serial Number</th>
+                <th>Description</th>
+                <th>Redistributable</th>
+                <th>Actions</th>
+            </tr>
+            {% for img in images %}
+            <tr>
+                <td>{{ img.id }}</td>
+                <td>{{ img.type }}</td>
+                <td>{{ img.location }}</td>
+                <td>{{ img.serial_number }}</td>
+                <td style="text-align:left">{{ img.description }}</td>
+                <td>{{ img.redistributable }}</td>
+                <td class="actions">
+                    <!-- If you already have delete & edit routes, keep using them; else remove/edit accordingly -->
+                    <form method="POST" action="{{ url_for('delete_image', image_id=img.id) }}" style="display:inline;" onsubmit="return confirm('Delete this item?');">
+                        <button type="submit" style="background:#c00;">Delete</button>
+                    </form>
+                    <!-- Example placeholder for a future edit form:
+                    <form method="GET" action="{{ url_for('edit_image', image_id=img.id) }}" style="display:inline;">
+                        <button type="submit">Edit</button>
+                    </form>
+                    -->
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>

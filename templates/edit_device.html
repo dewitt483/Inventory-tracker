@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Device</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; }
+        .container { max-width: 600px; margin: 40px auto; background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 30px 40px; }
+        h1 { text-align: center; color: #333; }
+        form { display: flex; flex-direction: column; gap: 16px; }
+        label { font-weight: bold; }
+        input, select, textarea { padding: 8px; border-radius: 4px; border: 1px solid #ccc; }
+        button { background: #333; color: #fff; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #555; }
+        .back-link { margin-bottom: 20px; display: block; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a class="back-link" href="{{ url_for('admin') }}">← Back to Admin</a>
+        <h1>Edit Device</h1>
+        <form method="POST">
+            <label for="alt">Type</label>
+            <select name="alt" id="alt" required>
+                <option value="MacBook" {% if device.type == "MacBook" %}selected{% endif %}>MacBook</option>
+                <option value="Windows" {% if device.type == "Windows" %}selected{% endif %}>Windows</option>
+            </select>
+
+            <label for="location">Location</label>
+            <input type="text" name="location" id="location" value="{{ device.location }}" required>
+
+            <label for="serial_number">Serial #</label>
+            <input type="text" name="serial_number" id="serial_number" value="{{ device.serial_number }}" required>
+
+            <label for="description">Description</label>
+            <textarea name="description" id="description" required>{{ device.description }}</textarea>
+
+            <label for="redistributable">Redistributable</label>
+            <select name="redistributable" id="redistributable" required>
+                <option value="Yes" {% if device.redistributable %}selected{% endif %}>Yes</option>
+                <option value="No" {% if not device.redistributable %}selected{% endif %}>No</option>
+            </select>
+
+            <button type="submit">Save Changes</button>
+        </form>
+    </div>
+</body>
+</html>

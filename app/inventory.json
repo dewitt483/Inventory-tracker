@@ -1,0 +1,90 @@
+[
+  {
+    "id": null,
+    "type": "MacBook",
+    "location": "Nashville Office",
+    "serial_number": "T4G9V3WKQN",
+    "description": "14 in Pro w/ M1 Pro chip",
+    "redistributable": "Yes"
+  },
+  {
+    "id": null,
+    "type": "MacBook",
+    "location": "Nashville Office",
+    "serial_number": "V4QFWM4VWF",
+    "description": "13.6 in Air M2?",
+    "redistributable": "Yes"
+  },
+  {
+    "id": null,
+    "type": "MacBook",
+    "location": "Nashville Office",
+    "serial_number": "C23YXJQF47",
+    "description": "15 in Air w/ M2",
+    "redistributable": "Yes"
+  },
+  {
+    "id": null,
+    "type": "MacBook",
+    "location": "Nashville Office",
+    "serial_number": "D6YXWRY0KV",
+    "description": "13.6 in Air M2?",
+    "redistributable": "Yes"
+  },
+  {
+    "id": null,
+    "type": "MacBook",
+    "location": "Nashville Office",
+    "serial_number": "WCF0G2VMHQ",
+    "description": "14 in Pro w/ M1 Pro chip",
+    "redistributable": "Yes"
+  },
+  {
+    "id": null,
+    "type": "MacBook",
+    "location": "Nashville Office",
+    "serial_number": "W2RV6L9D36",
+    "description": "16 in Pro w/ M1 Pro chip",
+    "redistributable": "Yes"
+  },
+  {
+    "id": null,
+    "type": "MacBook",
+    "location": "Nashville Office",
+    "serial_number": "GRP4RNXHXG",
+    "description": "16 in Pro w/ M2 Pro chip",
+    "redistributable": "Yes"
+  },
+  {
+    "id": null,
+    "type": "MacBook",
+    "location": "Nashville Office",
+    "serial_number": "LGPWNR7HPM",
+    "description": "16 in Pro w/ M1 Pro or later",
+    "redistributable": "No"
+  },
+  {
+    "id": null,
+    "type": "MacBook",
+    "location": "Nashville Office",
+    "serial_number": "MF6F9HP45G",
+    "description": "13.6 in Air M2?",
+    "redistributable": "Yes"
+  },
+  {
+    "id": null,
+    "type": "MacBook",
+    "location": "Nashville Office",
+    "serial_number": "XHN9JVTWV4",
+    "description": "13.6 in Air M2?",
+    "redistributable": "No"
+  },
+  {
+    "id": null,
+    "type": "MacBook",
+    "location": "Nashville Office",
+    "serial_number": "CODJM652MQ",
+    "description": "13.6 in Air M2?",
+    "redistributable": "No"
+  }
+]
