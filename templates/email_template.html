@@ -10,17 +10,57 @@
         form { display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; }
         label { font-weight: bold; }
         input { padding: 8px; border-radius: 4px; border: 1px solid #ccc; }
-        button { background: #2d72d9; color: #fff; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; }
-        button:hover { background: #1b4f9c; }
+        button, .copy-btn { background: #2d72d9; color: #fff; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; }
+        button:hover, .copy-btn:hover { background: #1b4f9c; }
         textarea { width: 100%; min-height: 160px; padding: 8px; border-radius: 4px; border: 1px solid #ccc; background: #f7f9fa; }
+        .preset-info { background: #f2f6fc; border: 1px solid #dbeafe; border-radius: 6px; padding: 18px; margin-bottom: 24px; }
+        .preset-info strong { color: #2d72d9; }
+        .preset-info .subject { margin-bottom: 8px; }
+        .preset-info .emails { margin-bottom: 0; }
+        .copy-btn { margin-top: 10px; }
     </style>
+    <script>
+        function copyEmailContent() {
+            const emailDiv = document.getElementById('email');
+            if (!emailDiv) return;
+            // Use Clipboard API to copy rendered content as rich text
+            if (navigator.clipboard && window.ClipboardItem) {
+                const blob = new Blob([emailDiv.innerHTML], { type: "text/html" });
+                const item = new ClipboardItem({ "text/html": blob });
+                navigator.clipboard.write([item]).then(function() {
+                    alert('Email content copied to clipboard!');
+                }, function(err) {
+                    alert('Failed to copy: ' + err);
+                });
+            } else {
+                // Fallback for older browsers
+                const range = document.createRange();
+                range.selectNode(emailDiv);
+                window.getSelection().removeAllRanges();
+                window.getSelection().addRange(range);
+                try {
+                    document.execCommand('copy');
+                    alert('Email content copied to clipboard!');
+                } catch (err) {
+                    alert('Failed to copy: ' + err);
+                }
+                window.getSelection().removeAllRanges();
+            }
+        }
+    </script>
 </head>
 <body>
     <div class="container">
         <h1>Email Template Generator</h1>
-         <div class="nav-tabs" style="display:flex; gap:24px; margin-bottom:32px; justify-content:center;">
+        <div class="nav-tabs" style="display:flex; gap:24px; margin-bottom:32px; justify-content:center;">
             <a href="{{ url_for('admin') }}" style="text-decoration:none; color:#2d72d9; font-weight:600; padding-bottom:4px;">Admin Panel</a>
             <a href="{{ url_for('email_template') }}" style="text-decoration:none; color:#2d72d9; font-weight:600; padding-bottom:4px; border-bottom:2px solid #2d72d9;">Email Template</a>
+        </div>
+        <!-- Preset Information Block -->
+        <div class="preset-info">
+            <div class="subject"><strong>Subject:</strong> CarSaver EECU Upgrade Account Created</div>
+            <div class="emails"><strong>To:</strong> david.slawson@eecu.org, omar.rodriguez@eecu.org</div>
+            <div class="address"><strong>Address:</strong> 1617 W 7th St, Fort Worth TX, 76102</div>
         </div>
         <form method="POST">
             <label for="name">User Name</label>
@@ -42,6 +82,7 @@
             <div id="email" style="background:#f7f9fa; border:1px solid #ccc; border-radius:4px; padding:16px; margin-top:8px;">
                 {{ email_html|safe }}
             </div>
+            <button class="copy-btn" onclick="copyEmailContent()">Copy Email</button>
         {% endif %}
     </div>
 </body>
